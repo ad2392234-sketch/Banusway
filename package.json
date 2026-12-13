@@ -6,22 +6,45 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "tsx --conditions=react-server --env-file=.env.local scripts/seed.ts",
+    "sample-pdfs": "tsx scripts/make-sample-pdfs.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset --local",
+    "seed:env": "tsx --conditions=react-server scripts/seed.ts",
+    "mock:claude": "node tests/mock-claude-server.mjs 4010",
+    "test:e2e": "node tests/e2e-phase1.mjs && node tests/e2e-phase2.mjs && node tests/e2e-phase3.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "jose": "^6.3.1",
+    "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.29"
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "typescript": "^5",
-    "@types/node": "^20",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22.20.8",
+    "@types/pdfkit": "^0.17.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
-    "@eslint/eslintrc": "^3"
+    "pdfkit": "^0.21.0",
+    "supabase": "^3.6.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
